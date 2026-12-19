@@ -45,3 +45,27 @@ At equality $P=1/3$, $A_i=s_iQ$ and $|f(x)f(y)|\le1$ almost everywhere by nonneg
 Every graphon limit of arbitrarily large finite counterexamples must therefore have $P>1/3+10^{-70}$ by the finite triangle floor and continuity of triangle densities. P itself need not be cut-continuous. We apply the bound directly to the limiting kernels. Deterministic kernels have P equal to one. This leaves the high-concentration case open.
 
 A separate useful restriction follows by using operator norms on the middle four factors. For every pair i,j, $1\le h_i h_j\prod_{k\ne i,j}\|A_k\|_{op}$. It is valid because every order has zero rainbow density. In particular all four-factor products are at least $1/5$ since $h_i^2\le5$. This alone need not force any one color to split into components.
+
+## Proposition 3. Saturation by just two colors
+
+For every pair of distinct colors $i,j$, $h_i h_j\ge1$. If equality holds for even one pair, there is a triple of colors supported across a balanced binary cut, with the other three supported internally. In particular it suffices that **two** colors are bounded above by $1/3$ almost everywhere. The other four need not satisfy that bound.
+
+**Equality and commutation.** Fix a saturating pair. For arbitrary ordered products X and Y partitioning the four remaining factors (allow the identity), we have
+
+$$-1=\langle A_i,X A_j Y\rangle_{HS},\qquad \|X A_j Y\|_{HS}\le h_j.$$
+
+Equality forces $X A_j Y=-A_i/h_i^2$. For a remaining color k take X to be the product of the other three. Then $X A_k A_j=X A_j A_k$. Both inputs to X have Hilbert–Schmidt norm at most $h_j$ and both outputs have norm $h_j$. For any contraction X, equality on an input B implies $(I-X^*X)^{1/2}B=0$ by the squared norm difference. Applying $X^*$ therefore gives $A_k A_j=A_j A_k$.
+
+Let K be the closed range span of $A_j$. The preceding commutation makes K invariant under all four remaining factors. Each is isometric there since $\|A_k A_j\|_{HS}=h_j$. Thus each restriction is a self-adjoint involution. Compactness of any such factor implies K is finite-dimensional. All products of the four in any order agree on K by the identity with Y empty and density of the range. Cancelling two fixed left factors proves pairwise commutation on K. Also $A_i$ has range in K. By symmetry both $A_i,A_j$ vanish on its orthogonal complement.
+
+**Sign partition.** Choose a real orthonormal joint eigenbasis of K. Each basis function f has mean zero. On an edge of color k among the four, $f(y)=s_k f(x)$ almost everywhere, where $s_k$ is its eigenvalue in $\{1,-1\}$. Indeed integrating the squared discrepancy against $6W_k$ gives zero. Its absolute value is constant: a nontrivial threshold partition of the absolute value would have no crossing edges of the four colors, forcing each side to have measure at least $4/6$. Hence $|f|=1$ almost everywhere.
+
+Label points by the vector of all basis signs. Each remaining color translates labels by its eigenvalue vector (coordinatewise multiplication). The label distribution is invariant under each translation by the two uniform marginals of $6W_k$. All occupied labels lie in one orbit, since otherwise two disjoint invariant pieces would each have mass at least $4/6$. The blocks are equiprobable, and their number is a power of two. Each has mass at least $1/6$ as a target block of a color. Since K is nonzero and orthogonal to constants, there are two or four blocks. Both distinguished kernels are block constant since their centered operators are self-adjoint with range in K.
+
+**Two blocks.** K has dimension one, so both distinguished operators have Hilbert–Schmidt norm at most one. Both norms are one by saturation. They act by signs on the nonconstant block direction. All six colors therefore either preserve or reverse that sign. Exactly three reverse it by the row sums and equal block masses.
+
+**Four blocks.** The four translations are distinct, since two color degrees would exceed the mass of a single block. They exhaust the translation group of order four. On each block pair, the four colors together have row integral $1/6$ into the target block. Block constancy therefore gives $W_i+W_j=1/3$ almost everywhere. Each has $h^2=36\int W^2-1\le1$, with equality required for both. Consequently their only weights are zero and one third.
+
+On block functions the Markov operators of the other four colors are the four translation matrices. The two distinguished Markov operators commute with these matrices: this follows for j from the cancellation argument and for i by interchanging i and j. Thus each distinguished kernel depends only on the label difference. Each uses two of the four shifts and their pairs are complementary. In the group of order four and exponent two, a pair and its complement are the two cosets of an order-two subgroup. Quotienting by that subgroup gives a binary cut. Two of the four single shifts and one of the distinguished colors cross it, as required.
+
+Finally, any color bounded by one third has $h\le1$, proving the two-color criterion. In a non-cut zero-density kernel all pair products are strictly greater than one, so at most one color can have $\int W_i^2\le1/18$. The hypothesis of saturation is essential to this proof.
