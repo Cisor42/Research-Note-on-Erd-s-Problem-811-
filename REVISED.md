@@ -4,7 +4,7 @@ Research revision · 20 December 2026 · Erdős problem 811, six-cycle case
 
 ## Abstract
 
-A counterexample on $6n+1$ vertices with $n\ge10^{31}$ must have more than $10^{-30}n^3$ ordered triangles in every three-color union. We give local restrictions on possible limits and a proposed proof excluding a globally isolated color. The existence of a sparse triple remains open. Lean 4 verifies the finite reduction. The graphon arguments are paper proofs and the small-model classification is an exact Python computation.
+A counterexample on $6n+1$ vertices with $n\ge10^{31}$ must have more than $10^{-30}n^3$ ordered triangles in every three-color union. We give local restrictions on possible limits and a paper argument excluding a globally isolated color. The existence of a sparse triple remains open. Lean 4 verifies the finite reduction. The graphon arguments are paper proofs and the small-model classification is an exact Python computation.
 
 ## 1. Finite reduction
 
@@ -46,7 +46,7 @@ $$k\,\mu(R_S(x))\ge\sum_{c\in S}\mu(R_{S\setminus\{c\}}(x)).$$
 
 For each c the predecessor set sends its measure divided by six in c-mass into the target set by positivity and Tonelli. Each target receives at most $k/6$ in total. For singletons use $\mu(R_{\{c\}})\ge1/6$ directly. This removes the original ceiling and improves the denominator from six to k. [Local.lean](Local.lean) verifies the discrete capacity inequality. Addition modulo six on six equal atoms disproves the original ceiling already for a singleton.
 
-## 3. An isolated color: proposed argument for independent review
+## 3. Excluding a globally isolated color
 
 Suppose a fixed c occurs in no positive-density rainbow triangle. For almost every triple, a c-edge and an a-edge with $a\ne c$ force the third support to lie in $\{a,c\}$. This follows by integrating all forbidden products. We use the standard component decomposition of a symmetric nonnegative kernel into countably many connected positive-measure blocks and a zero part. Connected means there is no measurable cut into two positive pieces with zero cross integral. For a direct construction, take a countable dense family of zero-cut sets in the measure metric (the measure algebra is separable). Partition by their membership patterns. Almost every positive edge has equal patterns at its ends, so only positive-mass fibers carry edges by Fubini. Each such fiber is connected since any split would extend to a zero-cut set distinguishable in measure from every family member.
 
@@ -54,19 +54,19 @@ Assume first that the c-kernel is connected. Call U a module if almost every out
 
 Fix $a\ne c$ and a typical point z. Let X consist of points u for which zu has zero c-weight and some weight outside $\{a,c\}$. Its measure is at most $5/6$. Each positive connected component U of $W_a$ restricted to X is a module. To see this, consider an external w and an a-edge uv in U with vw supporting c. Then uw supports only a or c. If uw supported a, the edge zw could not support c by the outside color on zu. Also the outside color on zv together with c on vw forces zw to support only that color or c. Thus w belongs to X, and an a-edge from U to w contradicts the zero cross integral for almost every such pair. Consequently uw is pure c. Reversing u and v gives the same implication. For almost every external w, the subset of U seeing w in c has no a-edge to its complement. Connectivity makes it null or full, and in the latter case purity follows because almost every vertex in U has positive internal a-degree.
 
-For almost every a-edge uv, a set of z of measure at least $1/3$ sees both endpoints with positive weight outside $\{a,c\}$ by the union bound on the four excluded color masses. Neither zu nor zv can then support c. Hence both endpoints lie in X. A countable independent sample of z covers almost every a-edge by such components, by Fubini and the geometric bound on the probability of missing an edge. Repeat for all five a. This yields countably many modules of mass at most $1/6$ covering almost every non-c edge internally.
+For almost every a-edge uv, a set of z of measure at least $1/3$ sees both endpoints with positive weight outside $\{a,c\}$ by the union bound on the four excluded color masses. Neither zu nor zv can then support c. Hence both endpoints lie in X. First sample countably many independent z. For a typical a-edge, the probability that no sampled set $X_z$ contains both endpoints after k draws is at most $(2/3)^k$. Fubini applied to this measurable membership test gives a fixed sequence covering almost every a-edge. Only now decompose the countably many restrictions. In each restriction almost every a-edge lies inside one component, so no joint measurability of the choice of components is needed. Repeat for all five a. This yields countably many modules of mass at most $1/6$ covering almost every non-c edge internally.
 
 Merge modules along chains of positive overlap. Every finite connected union has mass at most $1/6$ by induction, since adjoining one module gives mass at most $1/3$ before applying the proper-module bound. Exhaust each chain component by increasing finite connected unions. The resulting sets are pairwise disjoint modulo null sets and of mass at most $1/6$. This contradicts the non-c row mass $5/6$.
 
 Thus c is disconnected. Each positive component has mass at least $1/6$, with no zero part by balance. Almost every external point sees the component in one pure non-c color: across a c-edge the two external supports must be the same singleton, and connectivity propagates this. The component therefore has mass at most $1/6$. There are six equal components, internally pure c, with each pair monochromatic by symmetry and Fubini. Between them each of the five remaining colors forms a perfect matching.
 
-Any two matchings form a six-cycle. The remaining edges are two triangles and three diameters, so each remaining matching uses exactly one diameter, determining its other edges. This gives uniqueness up to relabeling. In the model on infinity and the residues modulo five, color infinity–i by i and ij by $(i+j)/2$. The cycle through residues in cyclic order is rainbow. Inserting a c-step within its starting part gives positive rainbow six-cycle density, a contradiction. This argument requires a **globally** absent color. A color absent only at individual roots is insufficient.
+Any two matchings form a six-cycle. The remaining edges are two triangles and three diameters, and each matching must leave each odd triangle at least once. With just three diameters among the three matchings, each uses exactly one, determining its other edges. This gives uniqueness up to relabeling. In the model on infinity and the residues modulo five, color $\{\infty,i\}$ by i and ij by $(i+j)/2$. The cycle through residues in cyclic order is rainbow. Inserting a c-step within its starting part gives positive rainbow six-cycle density, a contradiction. This argument requires a **globally** absent color. A color absent only at individual roots is insufficient.
 
 ## 4. A four-color comparison
 
 For balanced four-color kernels suppose rainbow four-cycle density vanishes. For almost every x,y the unordered distinct color pairs of positive two-step mass form an intersecting family, since disjoint pairs would give a rainbow cycle. It is contained in a star or in a triangle. Let Q be their total mass, counting both orders. A star gives $Q\le1/2$ by the central color's two marginals. In the triangle case the omitted color occurs only paired with itself, giving $Q\le3/4$. The mean is $1-4(1/4)^2=3/4$, so equality holds almost everywhere.
 
-The centered rows $(W_i(x,\cdot)-1/4)_i$ therefore have zero inner product for almost every pair. Integrating over any measurable square gives zero squared norm for the row integral over that set. Integrating each coordinate over arbitrary rectangles now gives $W_i=1/4$ almost everywhere, contradicting zero rainbow density. This proves positivity only. The original numerical SDP value is excluded pending a rational certificate.
+The centered rows $(W_i(x,\cdot)-1/4)_i$ therefore have zero inner product for almost every pair. Integrating over any measurable square gives zero squared norm for the row integral over that set. Integrating each coordinate over arbitrary rectangles now gives $W_i=1/4$ almost everywhere, contradicting zero rainbow density. This proves positivity. A separate [exact certificate](CERTIFICATES.md) gives the quantitative bound $3/56$ by adding two antisymmetric square terms and checking all 4096 labeled colorings.
 
 ## 5. Exact finite checks and scope
 
@@ -82,7 +82,7 @@ In a deterministic six-part equal-weight model each row is a permutation. Relabe
 | 104 | 90 | yes | yes |
 | 120 | 6 | no | yes |
 
-Exactly the 120 zero-count models admit a triple whose edges are precisely the crossing edges of a cut. Under the normalization, part i lies opposite part zero exactly when i is in that triple, justifying the cut test. These counts do not cover arbitrary kernels. Numerical ranks, optimizer outputs and resource estimates from the original note are omitted as theorem claims.
+Exactly the 120 zero-count models admit a triple whose edges are precisely the crossing edges of a cut. Under the normalization, part i lies opposite part zero exactly when i is in that triple, justifying the cut test. These counts do not cover arbitrary kernels. The [trace certificate](CERTIFICATES.md) establishes linear span dimensions 13 and 12 in the 37 symmetrized coordinates, with the rainbow coordinate accounting for the codimension. Numerical minima and hardware limits remain outside the theorem claims.
 
 ## 6. Remaining implication
 

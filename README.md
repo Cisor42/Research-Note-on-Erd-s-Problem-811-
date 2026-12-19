@@ -4,7 +4,7 @@
 
 ## Current research status
 
-Read the [revised English manuscript](REVISED.md) alongside the audit. Sections 1–5 cover the corrected finite proof, local identities, a proposed isolated-color argument, the four-color proof and the double enumeration. Section 7 states the current target. The isolated-color proof needs independent review. Graphon formalization and the original SDP, SVD and barrier claims are deferred. The Python enumeration checks the exact model set twice and remains separate from Lean.
+Read the [revised English manuscript](REVISED.md) alongside the audit. Sections 1–5 cover the corrected finite proof, local identities, a proposed isolated-color argument, the four-color proof and the double enumeration. Section 7 states the current target. The isolated-color proof passed independent mathematical review under global absence. It remains a paper proof. [Exact certificates](CERTIFICATES.md) establish the four-color lower bound and the six-step trace dimensions. Graphon formalization, numerical optimization and broad impossibility claims remain deferred. The Python enumeration checks the exact model set twice and remains separate from Lean.
 
 ## Reproduce
 
@@ -13,6 +13,8 @@ With Lean 4.36.0 and Python 3, run from this directory.
 ```sh
 lake build
 python enumerate811.py
+python four.py
+python trace_rank.py
 ```
 
 The Lean project uses only the bundled libraries. Each main result prints its axiom dependencies. The Python computation is separate from Lean.

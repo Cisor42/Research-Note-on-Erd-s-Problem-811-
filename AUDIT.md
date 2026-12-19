@@ -1,5 +1,9 @@
 # Audit of the original note
 
+## Subsequent work
+
+This audit assesses the original PDF. The [revision](REVISED.md) supplies a separate proof for global isolation in Section 3, reviewed independently. The [exact certificates](CERTIFICATES.md) resolve the missing four-color lower bound and symmetrized trace dimensions. The broad strategy exclusions in the PDF remain unsupported.
+
 ## Main implication
 
 Conjecture 1.2 (GUC) is explicitly open in the manuscript. For its proposed use one also needs compactness of finite-color graphons in cut distance and continuity of fixed colored homomorphism densities. Here is the missing passage, assuming these standard results.
