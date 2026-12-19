@@ -1,0 +1,54 @@
+"""Exact enumeration, no dependencies. Normalize by permuting colors so row 0 is 0..5."""
+from itertools import permutations, combinations
+from collections import Counter
+
+C = range(6)
+T = frozenset(C)
+P = list(permutations(C))
+triples = list(map(frozenset, combinations(C, 3)))
+reps = [s for s in triples if 0 in s]
+families = {frozenset(s if i >> j & 1 else T-s for j, s in enumerate(reps))
+            for i in range(1024)}
+orbits = []
+while families:
+    F = next(iter(families))
+    orbit = {frozenset(frozenset(p[i] for i in s) for s in F) for p in P}
+    families -= orbit
+    orbits.append(len(orbit))
+print("family orbits", sorted(orbits))
+A = [[-1]*6 for _ in C]
+for i in C:
+    A[i][0] = A[0][i] = i
+cells = [(i,j) for i in range(1,6) for j in range(i,6)]
+
+def squares(k=0):
+    if k == len(cells):
+        yield [row[:] for row in A]
+        return
+    i,j = cells[k]
+    for c in T-set(A[i])-set(A[j]):
+        A[i][j] = A[j][i] = c
+        yield from squares(k+1)
+        A[i][j] = A[j][i] = -1
+
+def stats(M):
+    step = [[row.index(c) for row in M] for c in C]
+    def closes(x, word):
+        y = x
+        for c in word:
+            y = step[c][y]
+        return y == x
+    rc = sum(closes(x,p) for p in P[:120] for x in C)
+    cp = any(all((M[i][j] in s) == ((i in s) != (j in s)) for i in C for j in C)
+             for s in triples)
+    bow = any(any(closes(x,p) for p in permutations(s)) and
+              any(closes(x,p) for p in permutations(T-s)) for s in reps for x in C)
+    loop = any(closes(x,p) for x in C for p in permutations(T-{M[x][x]}))
+    return (cp,rc,bow,loop)
+
+counts = Counter(map(stats,squares()))
+print("cut, directed, bowtie, rooted loop+5")
+for key in sorted(counts):
+    print(key, counts[key])
+assert len(orbits)==13 and sum(orbits)==1024 and sum(counts.values())==456
+assert all(cp==(rc==0) for cp,rc,b,l in counts)

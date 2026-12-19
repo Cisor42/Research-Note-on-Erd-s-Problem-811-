@@ -1,0 +1,6 @@
+name = "erdos811"
+defaultTargets = ["Erdos811"]
+
+[[lean_lib]]
+name = "Erdos811"
+roots = ["Bowtie", "Mantel", "Bridge", "Reduction", "Walk"]
