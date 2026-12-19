@@ -51,3 +51,5 @@ Near811.triangle_floor further shows that for $n\ge 10^{31}$, every three-color 
 [Mixed-kernel rigidity](RIGIDITY.md) gives a paper proof of the uniform cut classification for weights bounded by one third and rules out a small neighborhood of minimum concentration for counterexample limits. [Section 8 of the revision](REVISED.md) corrects the global Class 3 link and distance data. Remaining work includes high-concentration kernels. No general proof of OneThreshold has been obtained.
 
 [Support classification](SUPPORT.md) covers arbitrary real mixtures on up to eight equal blocks or seven arbitrarily weighted blocks. It has a separate SAT proof checker and reproduction instructions.
+
+[Finite abelian subcase](CAYLEY.md) proves the cut conclusion when the period quotient has order not divisible by six. This concerns translation-invariant kernels, allowing fractional weights.
