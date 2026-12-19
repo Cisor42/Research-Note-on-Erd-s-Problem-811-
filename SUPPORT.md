@@ -56,3 +56,23 @@ Use the same commands with unequal.py replacing support.py. The independent posi
 | 5 | 10065 | 106230 | 114743 |
 | 6 | 24235 | 292070 | 313028 |
 | 7 | 56462 | 764645 | 1615221 |
+
+## Quantitative corollary for finite counterexamples
+
+Let $N=6n+1$ with $n\ge10^{57}$. Represent a balanced finite counterexample by its equal-vertex step kernels W, assigning all diagonal cells weight $1/6$ per color. **No six-tuple U of symmetric nonnegative kernels summing to one and constant on a common partition into at most eight equal blocks can satisfy**
+
+$$\max_c\|W_c-U_c\|_{\square}\le10^{-56}.$$
+
+Here the norm is the supremum of absolute integrals on measurable rectangles, with a common alignment for all colors. U need not be exactly balanced.
+
+Proof. Put $m\le8$ for the number of blocks and $\eta=10^{-56}$. Integrating over a block times the whole space shows that the sum of each U-color row in matrix units differs from $m/6$ by at most $m^2\eta$. For each ordered rainbow coloring of the cycle, its density in W is at most $15/N$ by vertex collisions. Its density in U is at most $15/N+6\eta$ by telescoping the six edges. For a replaced edge, fixing the other vertices gives two factors bounded in [0,1], one at each end, to which the rectangle bound applies by layer cake.
+
+Mark entries of size at least $10^{-3}$ as heavy. Every cell has a marked color. For k colors in one row, if their marked union had fewer than $\lceil mk/6\rceil$ target blocks, its integer size would be at most $mk/6-1/6$. The unmarked entries contribute at most $6m/1000$ and the row error is at most $6m^2\eta$, jointly less than $1/6$. This is impossible. For $m\le6$ the matching normalization is also valid: if t targets see at most t−1 heavy colors then $t\le (t-1)m/6+6m/1000+6m^2\eta<t$. For $m>6$ use the original matching argument.
+
+No closed rainbow walk can consist of five heavy edges and a sixth of weight at least $10^{-34}$, since its density contribution is at least $10^{-49}/8^6>15/N+6\eta$. For $m=1$ this is already impossible by the row bounds. For larger m the checked equal-block formulas now force a parity cut of the heavy support. In particular m is even.
+
+This cut is unique up to reversal. If two crossing triples are identical then all block labels relative to block zero are fixed by any heavy color on their edges to zero. Complementary triples are impossible by a loop. Otherwise the two binary labels have four possible shifts. The groups of colors for these shifts have sizes 1,1,2,2 in some order. From any occupied label every label must occur, by the marked union bounds. For each fixed shift with k colors, the mass of every target label is at least $k/6$ by varying the source label. A shift with two colors would require four labels each of mass at least one third, an impossibility.
+
+Add any one entry of weight at least $10^{-34}$ to the marked support. It still satisfies all coverage and matching conditions. A rainbow walk could use that added color only once, so the preceding density bound still excludes it. The checked formulas force a cut, which must agree with the unique heavy cut. Thus on the two internal squares the three crossing colors have total U-weight at most $3\cdot10^{-34}$ pointwise. In W the integral over these squares is at most $3\cdot10^{-34}+6\eta$. Assign each original vertex independently to a side with probabilities given by the fractions of its cell on the two sides. The expected number of directed internal crossing-color edges is at most $N^2(3\cdot10^{-34}+6\eta)<10^{-30}n^2$, dropping diagonal terms. Some actual cut satisfies the bound, contradicting [the finite completion theorem](Completion.lean).
+
+The proof only invokes the eight bounded-size support checks. It does not show that arbitrary counterexamples admit such a partition.
