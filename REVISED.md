@@ -105,3 +105,15 @@ There is an exact simultaneous constraint. Average over all twenty triples. For 
 $$\mathbb E_S\|D_S\|_2^2=\frac{6\sum_i\|W_i\|_2^2-1}{5}.$$
 
 By Cauchy–Schwarz, $|q_S|\le\|D_S\|_2^3$. This last estimate alone gives an upper bound, while the aim requires a lower bound for some triple. A possible next step is to exploit the pointwise vanishing of products of complementary rainbow three-step kernels. Their integral is a sum of rainbow cycle densities, so the products vanish almost everywhere. No deduction of the required lower bound is known here.
+
+## 8. Correction to the Class 3 description
+
+For the 186 normalized models with no rooted complementary bowtie, write F(x) for the rainbow triples at x and U for the union over all roots. The extended enumeration gives the following results. Distances count complementary swaps from U to a nearest parity family, minimizing over all twenty choices of crossing colors.
+
+| Models | Directed count | Each root | Intersection | Union | Swaps | Links of degree-four colors in U |
+|---:|---:|---:|---:|---:|---:|---|
+| 120 | 0 | 8 | 4 | 10 | 0 | three copies of $K_2\sqcup K_3$ |
+| 60 | 32 | 8 | 4 | 10 | 2 | three copies of $P_5$ |
+| 6 | 120 | 10 | 10 | 10 | 4 | none |
+
+The Class 3 links here are paths on five vertices, with four edges. The original claim of one swap fails even up to relabeling. A four-edge link on five vertices with degrees 1,1,2,2,2 is either a path or a disjoint edge and triangle. Connectivity distinguishes the cases. The 60 models have rainbow cycles, so this table cannot exclude general kernels with the same family. A global ten-set must not be assigned at every root without proof.

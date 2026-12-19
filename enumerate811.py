@@ -77,3 +77,33 @@ assert counts=={(True,0,False,False):120, (False,32,False,True):60,
                 (False,72,True,True):180, (False,104,True,True):90,
                 (False,120,False,True):6}
 print("Two independent generators agree on all 456 models.")
+
+# Distinguish root families from their union. Degree sequence alone does
+# not distinguish a five-vertex path from an edge plus a triangle.
+parity = [{t for t in triples if len(s&t)%2==0} for s in triples]
+def link_type(F,c):
+    L = [t-{c} for t in F if c in t]
+    if len(L)!=4: return None
+    D = sorted(sum(i in e for e in L) for i in T-{c})
+    assert D==[1,1,2,2,2]
+    seen = {min(T-{c})}
+    for _ in range(4):
+        seen |= set().union(*(e for e in L if e&seen))
+    return "P5" if len(seen)==5 else "K2+K3"
+
+audit = Counter()
+for M in models:
+    cp,rc,b,_=stats(M)
+    if b: continue
+    roots = [{frozenset((M[x][i],M[i][j],M[j][x])) for i in C for j in C
+              if len({M[x][i],M[i][j],M[j][x]})==3} for x in C]
+    U = set.union(*roots)
+    assert len(U)==10 and all(T-t not in U for t in U)
+    assert len(set(map(len,roots)))==1
+    distance = min(len(U-f) for f in parity)
+    types = tuple(sorted(filter(None,(link_type(U,c) for c in C))))
+    audit[rc,len(roots[0]),len(set.intersection(*roots)),distance,types]+=1
+print(audit)
+assert audit=={(0,8,4,0,("K2+K3",)*3):120,
+               (32,8,4,2,("P5",)*3):60,
+               (120,10,10,4,()):6}
