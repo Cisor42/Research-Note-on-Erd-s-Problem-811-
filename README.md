@@ -45,3 +45,7 @@ Near811.from_sparse : Erdos811.SparseTriple → Erdos811.C6Question
 ```
 
 Near811.triangle_floor further shows that for $n\ge 10^{31}$, every three-color union in a counterexample has more than $n^3/10^{30}$ ordered triangles. Thus even a single sufficiently strong sparsity bound would suffice. The existence of such a sparse triple remains open. Graphon uniqueness and the compactness passage have not been formalized.
+
+## Stage B checkpoint
+
+[Mixed-kernel rigidity](RIGIDITY.md) gives a paper proof of the uniform cut classification for weights bounded by one third and rules out a small neighborhood of minimum concentration for counterexample limits. [Section 8 of the revision](REVISED.md) corrects the global Class 3 link and distance data. Remaining work includes high-concentration kernels. No general proof of OneThreshold has been obtained.
