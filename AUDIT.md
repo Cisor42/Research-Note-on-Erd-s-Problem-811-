@@ -10,9 +10,13 @@ If SparseTriple fails, fix its offending integer k and take arbitrarily large co
 
 Valid. Lean counts oriented internal edges and ordered triangles. The chosen neighborhood satisfies $N\cdot 2e_S(A)\le 6t_3(S)$. On any larger side of a cut the internal S-degree sum is at least $3n$. The original argument in 2.2 then needs a suitable edge and a general path count. A single three-part example cannot establish that count.
 
-## Proposed replacement for Theorem 2.2
+## Machine-checked replacement for Theorem 2.2
 
-This is a paper proof. Walk.lean checks the algebraic inclusion-exclusion identity and final numerical comparison. The graph estimates below still require formalization.
+Completion.lean proves the result for arbitrary cuts with $n\ge10^{30}$ and at most $n^2/(2\cdot10^{30})$ misplaced undirected edges. It minimizes the number of internal S-edges. From an internal S-edge on the larger side it selects two distinct remaining spoke colors with large neighborhoods on the smaller side. After removing endpoints with too many missing complementary edges, a dense color yields many monochromatic three-step walks between some distinct endpoints. Counting repeated colors forces a rainbow path between those endpoints. Distinct endpoints, loop exclusion and distinct edge colors ensure the path is simple. The two spokes and the original edge close it. This discharges Completion in Reduction.lean without using GUC.
+
+## Earlier hand calculation for Theorem 2.2
+
+This is a paper proof. Walk.lean checks the algebraic inclusion-exclusion identity and final numerical comparison. The machine proof above uses different estimates and does not certify the sharper numerical constants below.
 
 Take $\delta=10^{-12}$ and $n\ge 10^{12}$. Minimize the number $D\le\delta n^2$ of misplaced edges over cuts for the given triple S. Write $|B|=m=3n-s$ and $|A|=3n+1+s$ with $s\ge0$. Degree subtraction gives
 $2D\ge2e_S(A)\ge3n(1+2s)$, so $s\le\delta n/3$.
