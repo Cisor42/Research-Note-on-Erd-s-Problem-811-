@@ -49,3 +49,5 @@ Near811.triangle_floor further shows that for $n\ge 10^{31}$, every three-color 
 ## Stage B checkpoint
 
 [Mixed-kernel rigidity](RIGIDITY.md) gives a paper proof of the uniform cut classification for weights bounded by one third and rules out a small neighborhood of minimum concentration for counterexample limits. [Section 8 of the revision](REVISED.md) corrects the global Class 3 link and distance data. Remaining work includes high-concentration kernels. No general proof of OneThreshold has been obtained.
+
+[Support classification](SUPPORT.md) covers arbitrary real mixtures on up to eight equal blocks. It has a separate SAT proof checker and reproduction instructions.
