@@ -36,3 +36,23 @@ python support.py 8
 | 8 | 1476 | 47202 | 816614 |
 
 Clause IDs may vary with solver behavior. This proof has no uniform approximation or removal bound. Averaging a general graphon onto a partition may create new paths, so an application to arbitrary limits requires a separate argument.
+
+## Unequal positive masses
+
+The same conclusion holds for arbitrary positive masses on up to seven blocks, combining the equal-block result with [unequal.py](unequal.py). Its encoding for masses that are not all equal uses the following extra arguments.
+
+* Sort masses in nonincreasing order. Each proper initial segment of k blocks has mass strictly greater than k/n. In any row it must see at least floor(6k/n)+1 distinct colors, since each color carries mass 1/6. Order colors by their first occurrence in row zero, breaking ties arbitrarily. No matching normalization is used here.
+* For a nonempty proper target set U use the Boolean variable gt(U,k) for mass strictly above k/6. It cannot hold simultaneously with gt(complement,6-k). It implies all lower thresholds, and persists upon replacing one member by a heavier block. If the mass is at least k/6, adding one block gives strict inequality because masses are positive.
+* For each source and k-element palette S, z records that U sees only S. This forces mass(U) at most k/6. At equality all S-mass is consumed inside U, so its complement sees only the complementary palette. This gives the paired rectangle clause. All these predicates are necessary consequences of any real solution. The encoding need not characterize all realizable mass vectors.
+* Test every nontrivial bipartition up to reversal, since equal masses of the two sides need not mean equal cardinalities.
+
+Use the same commands with unequal.py replacing support.py. The independent positive-hint checker validated the following runs.
+
+| Blocks | Variables | Clauses | Empty-clause ID |
+|---:|---:|---:|---:|
+| 2 | 381 | 2167 | 2287 |
+| 3 | 1392 | 10356 | 11077 |
+| 4 | 3952 | 35678 | 38998 |
+| 5 | 10065 | 106230 | 114743 |
+| 6 | 24235 | 292070 | 313028 |
+| 7 | 56462 | 764645 | 1615221 |
