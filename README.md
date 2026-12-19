@@ -2,6 +2,10 @@
 
 **Partial results, 20 December 2026.** The two original research files are preserved. Read [the audit](AUDIT.md) before using their claims. The [maintained catalogue](https://github.com/teorth/erdosproblems/blob/791faabe620c9ef294e31eca0102e7dc3cbbac15/data/problems.yaml) records #811 as open. The general question asks for a classification of target graphs. The [Clemen–Wagner counterexamples](https://doi.org/10.37236/11965) concern four-cliques. This project studies the six-cycle case.
 
+## Current research status
+
+Read the [revised English manuscript](REVISED.md) alongside the audit. Sections 1–5 cover the corrected finite proof, local identities, a proposed isolated-color argument, the four-color proof and the double enumeration. Section 7 states the current target. The isolated-color proof needs independent review. Graphon formalization and the original SDP, SVD and barrier claims are deferred. The Python enumeration checks the exact model set twice and remains separate from Lean.
+
 ## Reproduce
 
 With Lean 4.36.0 and Python 3, run from this directory.
@@ -24,6 +28,8 @@ The Lean project uses only the bundled libraries. Each main result prints its ax
 | [Spokes.lean](Spokes.lean), [Select.lean](Select.lean) | Distinct spoke colors, typical endpoints and a dense color class |
 | [Mono.lean](Mono.lean), [Path.lean](Path.lean) | Many monochromatic walks between distinct endpoints and a rainbow path |
 | [Completion.lean](Completion.lean) | Theorem 2.2, an explicit triangle floor, and the remaining implication |
+| [Local.lean](Local.lean) | Discrete reachability capacity and link counting under explicit hypotheses |
+| [Threshold.lean](Threshold.lean) | A single fixed precision suffices for the six-cycle case |
 
 ## What is proved
 

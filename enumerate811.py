@@ -9,10 +9,12 @@ triples = list(map(frozenset, combinations(C, 3)))
 reps = [s for s in triples if 0 in s]
 families = {frozenset(s if i >> j & 1 else T-s for j, s in enumerate(reps))
             for i in range(1024)}
+assert len(families) == 1024
 orbits = []
 while families:
     F = next(iter(families))
     orbit = {frozenset(frozenset(p[i] for i in s) for s in F) for p in P}
+    assert orbit <= families
     families -= orbit
     orbits.append(len(orbit))
 print("family orbits", sorted(orbits))
@@ -38,7 +40,7 @@ def stats(M):
         for c in word:
             y = step[c][y]
         return y == x
-    rc = sum(closes(x,p) for p in P[:120] for x in C)
+    rc = sum(closes(x,p) for p in (p for p in P if p[0] == 0) for x in C)
     cp = any(all((M[i][j] in s) == ((i in s) != (j in s)) for i in C for j in C)
              for s in triples)
     bow = any(any(closes(x,p) for p in permutations(s)) and
@@ -46,9 +48,32 @@ def stats(M):
     loop = any(closes(x,p) for x in C for p in permutations(T-{M[x][x]}))
     return (cp,rc,bow,loop)
 
-counts = Counter(map(stats,squares()))
+# Independent generation by exact cover with six symmetric permutation matrices.
+# Color c acts by an involution mapping vertex 0 to c.
+involutions = [[p for p in P if p[0] == c and all(p[p[i]] == i for i in C)]
+               for c in C]
+def covers(chosen=()):
+    if len(chosen) == 6:
+        yield tuple(tuple(next(c for c,p in enumerate(chosen) if p[i]==j)
+                          for j in C) for i in C)
+        return
+    for p in involutions[len(chosen)]:
+        if all(p[i]!=q[i] for q in chosen for i in C):
+            yield from covers(chosen+(p,))
+
+models = [tuple(map(tuple,M)) for M in squares()]
+other = list(covers())
+assert len(models) == len(other) == len(set(models)) == len(set(other)) == 456
+assert set(models) == set(other)
+counts = Counter(map(stats,models))
 print("cut, directed, bowtie, rooted loop+5")
 for key in sorted(counts):
     print(key, counts[key])
 assert len(orbits)==13 and sum(orbits)==1024 and sum(counts.values())==456
 assert all(cp==(rc==0) for cp,rc,b,l in counts)
+
+assert sorted(orbits)==[6,6,12,20,20,60,60,90,90,120,180,180,180]
+assert counts=={(True,0,False,False):120, (False,32,False,True):60,
+                (False,72,True,True):180, (False,104,True,True):90,
+                (False,120,False,True):6}
+print("Two independent generators agree on all 456 models.")
