@@ -3,4 +3,4 @@ defaultTargets = ["Erdos811"]
 
 [[lean_lib]]
 name = "Erdos811"
-roots = ["Bowtie", "Mantel", "Bridge", "Reduction", "Walk", "Common", "Cut", "Mono", "Path", "Select", "Spokes", "Completion", "Local", "Threshold", "Sign811", "Mixed811", "Blocks811", "Connected811", "Anchor811", "Coexist811"]
+roots = ["Bowtie", "Mantel", "Bridge", "Reduction", "Walk", "Common", "Cut", "Mono", "Path", "Select", "Spokes", "Completion", "Local", "Threshold", "Sign811", "Mixed811", "Blocks811", "Connected811", "Anchor811", "Coexist811", "Triple811"]
