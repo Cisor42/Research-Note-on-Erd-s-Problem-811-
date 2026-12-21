@@ -46,7 +46,36 @@ theorem outward (n x u v w : Nat) (big : 260*n < x)
     (src : u ≤ 20*n) (dst : v ≤ 24*n+20*n) (rev : w ≤ 11*n)
     (flow : 499*x ≤ 499*u+1000*(v+w)) : False := by omega
 
+-- Ignore all three entries of G at c. On the single-hole stratum
+-- the parallel pair has one colour in each triple. Elsewhere H
+-- contributes at worst minus three per point.
+theorem groupBudget (n r s surplus z bad ext : Nat)
+    (small : r ≤ n) (bal : s+surplus ≤ r+3*r) (skew : s=2*z)
+    (cut : bad ≤ 1000*z) (other : ext ≤ r) :
+    z ≤ 2*n ∧ surplus ≤ 4*n ∧ bad+ext ≤ 2001*n := by omega
+
+-- Signed deficit d at c, active mass a of the G member of the
+-- parallel pair, and loss z on its rows. The other three target
+-- terms together and the exceptional stratum cost at most 4*n.
+theorem corrected (n d a z rejected loss u : Int)
+    (zl : 0 ≤ z) (zh : z ≤ 2*n)
+    (lo : a-2*z-4*n ≤ d) (hi : d ≤ a-2*z+4*n)
+    (rl : 0 ≤ rejected) (lh : loss ≤ z)
+    (ul : rejected-loss ≤ u) (uh : u ≤ 2001*n) :
+    let pure := 400000*n-d+a-rejected
+    pure ≤ 400008*n ∧ 399996*n ≤ pure+u ∧ pure+u ≤ 402009*n := by
+  dsimp
+  omega
+
+theorem groupSums (n p a b : Nat) (lo : 399996*n ≤ p) (hi : p ≤ 402009*n)
+    (fl : 2*p+a+b ≤ 1200000*n+4*n)
+    (fu : 1200000*n ≤ 2*p+a+b+4*n) :
+    394200*n ≤ a+b ∧ a+b ≤ 400200*n := by omega
+
 end Spread811
+#print axioms Spread811.groupBudget
+#print axioms Spread811.corrected
+#print axioms Spread811.groupSums
 #print axioms Spread811.parallel
 #print axioms Spread811.remainder
 #print axioms Spread811.several
