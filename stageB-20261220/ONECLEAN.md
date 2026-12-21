@@ -75,3 +75,17 @@ in this table are:
 
 * H deficient at e (possibly G too), G alone deficient at d.
 * G alone deficient at e, H alone deficient at d.
+
+## Propagating a full split
+
+At a target where one triple has no deficit and both centres of the
+other triple are deficient, INCIDENCE forces even mass-3/2 events.
+Every target of such an event gets 3/4 from its colour by splits,
+forcing pure mass at most 3/4, strictly deficient.
+
+In particular if d is G-only, b and e cannot both be G deficient:
+the forced G X at b would reach a. And if b is H-only then e cannot
+be H deficient: H centres b,e reaching b would force H U at e to
+reach a. Combining with the first section, in order b,d,e the
+remaining marks are GGH, GHG, HHG, *GH and *HG, with * meaning a
+deficit in both triples. These are necessary conditions only.
