@@ -46,7 +46,33 @@ theorem missed (n p splitMass : Nat) (pos : 0<n) (upper : p ≤ 4005*n)
     (small : splitMass ≤ 2*(620*n)+24*n)
     (overlap : 8000*n ≤ p+splitMass) : False := by omega
 
+-- Perturb each cell by at most five units. m is the sum of good
+-- split masses reaching one cell. Their probabilities need not agree.
+theorem perturb (n p b w m : Nat) (lo : 3999*n ≤ p) (hi : p ≤ 4005*n)
+    (bad : b ≤ 24*n) (wl : 5995*n ≤ w) (wu : w ≤ 6005*n)
+    (fl : 4000*(p+b)+1995*m ≤ 4000*w)
+    (fu : 4000*w ≤ 4000*(p+b)+2005*m) :
+    3922*n ≤ m ∧ m ≤ 4023*n := by omega
+
+theorem wideClass (n g a b t : Nat)
+    (a1 : 3922*n ≤ a+t) (a2 : a+t ≤ 4023*n)
+    (b1 : 3922*n ≤ b+t) (b2 : b+t ≤ 4023*n)
+    (ga : a ≤ g ∨ g+101*n < a) (gb : b ≤ g ∨ g+101*n < b) :
+    (a ≤ g ↔ b ≤ g) := by omega
+
+theorem widePacking (n m : Nat) (pos : 0<n) (big : 3922*n ≤ m+907*n) :
+    3015*n ≤ m ∧ 6005*n < 2*m ∧ 3*(907*n) < m ∧
+    4005*n+20*n < m+1995*n ∧ 2*(907*n)+24*n < 3995*n := by omega
+
+theorem wideReturn (n x u v w : Nat) (big : 301*n < x)
+    (src : u ≤ 20*n) (dst : v ≤ 44*n) (rev : w ≤ 10*n)
+    (balance : 1995*x ≤ 1995*u+4000*(v+w)) : False := by omega
+
 end Gap811
+#print axioms Gap811.perturb
+#print axioms Gap811.wideClass
+#print axioms Gap811.widePacking
+#print axioms Gap811.wideReturn
 #print axioms Gap811.missing
 #print axioms Gap811.bounds
 #print axioms Gap811.sameClass
