@@ -32,11 +32,17 @@ theorem charge (n w b u ex ey px py deficit surplus : Nat)
     (sx : px ≤ 4000*n+surplus) (dy : 4000*n ≤ py+deficit) :
     u ≤ w+2*(deficit+surplus+ex) := by omega
 
--- A colour cannot have two companions on the same split.
-theorem uniqueMate (A B C : Prop) (occurs : A) (ab : A → B)
-    (ac : A → C) (incompatible : B → C → False) : False :=
-  incompatible (ab occurs) (ac occurs)
+-- Sum the incident bounds on the nonisolated colours of a triple,
+-- padding by zeros. u,v,w are the three opposite masses.
+theorem incident (x y z u v w h k l f g j : Nat)
+    (cover : x+y+z ≤ u+v+w)
+    (i1 : u+2*h ≤ x+2*f) (i2 : v+2*k ≤ y+2*g)
+    (i3 : w+2*l ≤ z+2*j) : h+k+l ≤ f+g+j := by omega
 
+-- In a two-edge star the two leaves can both send to the centre.
+theorem star (x y z u v w : Nat)
+    (centre : y+z ≤ u) (left : x ≤ v) (_right : x ≤ w) :
+    x+y+z ≤ u+v+w := by omega
 -- Units of 1/300 of a 24000-unit model.
 theorem totalLoss (n r rc rd surplus omitted z : Nat)
     (small : r ≤ n) (partition : rc+rd ≤ r) (s : surplus ≤ rd)
@@ -61,6 +67,7 @@ end Target811
 
 #print axioms Target811.cost
 #print axioms Target811.charge
-#print axioms Target811.uniqueMate
+#print axioms Target811.incident
+#print axioms Target811.star
 #print axioms Target811.totalLoss
 #print axioms Target811.restored
