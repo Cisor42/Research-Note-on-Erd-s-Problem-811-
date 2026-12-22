@@ -103,7 +103,7 @@ def test():
  if rid==0:
   assert len(states)==125178
   print('regular: anchor pass deferred')
-  return
+  return gs
  if rid==1:
   assert len(states)==1470
   assert all(sum(i>=3 for i in (a,*E[k]))%2==0
@@ -153,19 +153,20 @@ def test():
  print('final',pool.bit_count(),flush=True)
 
  assert not pool
-seen=set()
-for rid in (1,4,0,2,6,7):
- F=list(cases.values())[rid]
- orb={rename(p,F) for p in permutations(V)}
- assert not seen&orb
- seen.update(orb)
- assert len(sys.argv)==2
- assert tuple(sum(i in t for t in F) for i in V)=={
-  1:(4,4,4,6,6,6),4:(4,4,4,6,6,6),0:(5,)*6,2:(3,5,5,5,5,7),
-  6:(2,4,6,6,6,6),7:(0,6,6,6,6,6)}[rid]
- if rid in (1,4):assert (ts[0] in F)==(rid==1)
- print('root',rid,len(orb),flush=True)
- test()
-assert len(seen)==428
-assert seen=={frozenset(f) for f,d in families()}
-print('verified')
+if __name__=='__main__':
+ seen=set()
+ for rid in (1,4,0,2,6,7):
+  F=list(cases.values())[rid]
+  orb={rename(p,F) for p in permutations(V)}
+  assert not seen&orb
+  seen.update(orb)
+  assert len(sys.argv)==2
+  assert tuple(sum(i in t for t in F) for i in V)=={
+   1:(4,4,4,6,6,6),4:(4,4,4,6,6,6),0:(5,)*6,2:(3,5,5,5,5,7),
+   6:(2,4,6,6,6,6),7:(0,6,6,6,6,6)}[rid]
+  if rid in (1,4):assert (ts[0] in F)==(rid==1)
+  print('root',rid,len(orb),flush=True)
+  test()
+ assert len(seen)==428
+ assert seen=={frozenset(f) for f,d in families()}
+ print('verified')

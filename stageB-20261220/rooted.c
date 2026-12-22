@@ -29,7 +29,7 @@ int check(int n,int nr,U*v,U*ok,U*labels,U*H,U*out,int mode){
     U h1=0;
     for(int r=0;r<143;r++)if(!(x&~ok[858*t+6*r+s])&&!(z&~ok[858*t+6*r+a])){h1=1;break;}
     if(!h1)continue;
-    if(mode)out[i*n+k]|=1<<t;
+    if(mode==2)out[36*i+s*6+t]|=z;else if(mode)out[i*n+k]|=1<<t;
     xx|=e[s][t];tt|=1<<t;ss|=1<<s;m|=z;h|=H[6*k+t];h0|=H[6*k+s];
    }
    if(!mode&&xx==x&&tt==63&&ss==63&&m==2097151&&__builtin_popcount(h)==10&&__builtin_popcount(h0)==10)break;
