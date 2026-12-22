@@ -45,8 +45,22 @@ theorem force {X Y : Type} (p allowed : X → Y → Prop)
   obtain ⟨k,hk⟩ := existsRow i
   exact ⟨h k hk ▸ hk,h,exhaust i j h⟩
 
+-- Integer-scaled versions of the thresholds. n is the unit cell mass.
+theorem bounds (n loss : Nat) (hn : 0<n) (h : 120*loss ≤ 5*n) :
+    3*(8*loss) ≤ n ∧ 6*loss < n := by omega
+
+theorem propagate (n main rest other k : Nat) (row : main+rest=n)
+    (cap : main+other ≤ n) (h : 120*rest < k*n) :
+    120*other < k*n := by omega
+
+theorem split (n edge left right : Nat) (heavy : n ≤ 120*edge)
+    (cover : edge ≤ left+right) : n ≤ 240*left ∨ n ≤ 240*right := by omega
+
 end Six811
 #print axioms Six811.reflection
 #print axioms Six811.reject
 #print axioms Six811.uniform
 #print axioms Six811.force
+#print axioms Six811.bounds
+#print axioms Six811.propagate
+#print axioms Six811.split

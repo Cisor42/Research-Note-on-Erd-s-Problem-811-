@@ -185,6 +185,33 @@ def audit(b):
             return True
         b=tuple(cand)
 
+def quantitative(b):
+    # Bounds in units of 1/120. 120 is the trivial upper bound.
+    d=[[120 if x>>j&1 else 1 for j in range(21)] for x in b]
+    for _ in range(8):
+        for i in I:
+            for t in touch:
+                for j in bits(t):
+                    v=sum(d[i][k] for k in bits(t^(1<<j)))
+                    for l in I:
+                        if i!=l:d[l][j]=min(d[l][j],v)
+                    for u in touch:
+                        if u>>j&1:
+                            for k in bits(u^(1<<j)):d[i][k]=min(d[i][k],v)
+    if any(sum(row[k] for k in bits(t))<120 for row in d for t in touch):
+        return -1
+    best=999
+    s=shrink(b)
+    for p in permutations(I):
+        a=cost=0
+        for i in p:
+            v=adj(s[i])[a].bit_length()-1
+            j=edges.index(tuple(sorted((a,v))))
+            cost+=min(sum(d[i][k] for k in bits(t^(1<<j))) for t in touch if t>>j&1)
+            a=v
+        if a==0:best=min(best,cost)
+    return best
+
 def verify():
     total=[]
     for r in classes():
@@ -208,6 +235,7 @@ def verify():
                 assert set(permutations((-2,1,1)))<=h
                 result=terminal(b)
                 assert result==audit(b)
+                assert quantitative(b)==(46 if result else -1)
                 counts[2+result]+=1
         print("single, double, empty, rainbow",*counts,flush=True)
         total.append(counts)
