@@ -1,3 +1,24 @@
+# 2026-12-23 Arbitrary energy, exact single-pair support test
+
+Read TENSOR.md and code commit 236b21e. Balance and zero rainbow
+density suffice. At almost every pair and separately at typical roots
+the active family contains one of four minimal configurations. A
+missed-pair graph is a matching or a star. Both complementary triples
+may vanish. Of 59049 supports, 20858 satisfy the stated array constraints.
+Each survivor admits a strict array witness, so further single-pair
+elimination requires additional information. Two enumeration passes
+agree. Lake build passed 92 jobs. Seven scaled exclusions use propext
+and Quot.sound. The graphon and enumeration steps are external.
+
+Next couple endpoints at a common root. Record the 15 two-step
+reachability bits at z. On a simultaneous missing matching at y,
+no two corresponding bits can occur together at z. For a missing star,
+two such bits force a unique yz colour. Combine this with the exact
+1/6 row masses and the two-level D_st identity in WEIGHTED.md.
+Keep a common diagonal array rather than choosing separate weights
+for each neighbour. OneThreshold remains open. Local commits only.
+Preserve untracked cayley.py.
+
 # 2026-12-23 Minimum-energy rigidity
 
 Start with WEIGHTED.md and code commit c558f0b. At zero rainbow density,
