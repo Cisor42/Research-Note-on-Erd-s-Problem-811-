@@ -1,3 +1,25 @@
+# 2026-12-23 Minimum-energy rigidity
+
+Start with WEIGHTED.md and code commit c558f0b. At zero rainbow density,
+E=1 forces a parity cut, including arbitrary mixtures of diagonal labels.
+All regular orbits died (2164 -> 125 -> 8 -> 0). Replayed weighted.txt
+without the weight search, compared rooted.txt unchanged, checked the
+final masks and built 90 Lake jobs. Weighted811.separate has no axioms,
+emptyRow uses propext. The computation and analysis are external to Lean.
+Compactness plus NEAR.md gives a nonexplicit positive energy gap for
+large finite counterexamples. OneThreshold is still open.
+
+Next target arbitrary energy. The D_st identities and two-level convex
+hull work without the energy equality. In each group of 20 coordinates
+the target becomes the actual H values. Complementary entries cannot
+both be positive, but both may vanish. The codegree cap, mandatory
+coverage of ten triples, and fixed target 2 on selected triples all
+need fresh justification or replacement. Start by using sum_k H_ijk=6
+and a common diagonal vector across all states at x. Test dual bounds
+on a whole feasible set of targets before deleting states. Never feed
+arbitrary-energy families directly to the equality-only enumerator.
+Local commits only per user. Preserve untracked cayley.py.
+
 # 2026-12-22 Rooted dichotomy at E=1
 
 Start with ROOTED.md and commit 3c62696. This supersedes the common
