@@ -161,6 +161,16 @@ def terminal(b):
         return 0
     assert all(m.bit_count()==1 for x in s for m in adj(x))
     assert union(s)==allmask and rainbow(s)
+    # After forced deletions, neither triple covers a three-target row
+    # at source 0. This test uses no global rainbow assumption.
+    for triple in (s[:3],s[3:]):
+        targets=[]
+        for order in permutations(triple):
+            a=0
+            for x in order:
+                a=adj(x)[a].bit_length()-1
+            targets.append(a)
+        assert sorted(targets.count(j) for j in I)==[0,0,0,0,2,4]
     return 1
 
 def audit(b):
