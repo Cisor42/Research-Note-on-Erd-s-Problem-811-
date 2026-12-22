@@ -1,3 +1,28 @@
+# 2026-12-22 Rooted dichotomy at E=1
+
+Start with ROOTED.md and commit 3c62696. This supersedes the common
+labelling requirement of CLASS3.md. Zero rainbow density and E=1
+force either a global parity cut or regular diagonal families almost
+everywhere. The latter case may still mix all twelve labellings.
+The full six-orbit replay passed, as did lake build (88 jobs).
+Rooted811 sweep_sound and anchored_sound are axiom free, cut uses
+Classical.choice only. The executable and graphon proof remain external.
+The older redundant uncompressed trial was stopped after replay.
+
+Next focus on root 0 in rooted.py, 125178 states in 2164 orbits.
+Avoid the dense square matrix here. Try a weighted necessary test
+at fixed xy, with R_st = 6 integral W_s(x,z) W_t(y,z) dz and
+D_st = 6 integral W_s(x,z) W_t(y,z) M_xz dz. R is doubly stochastic,
+D_st has every row sum R_st and support inside poss(a,j,s,t).
+The D_st sum to the all-ones matrix. For each distinct triple in F
+sum D_st(i,j) over its three choices of singled-out s and all t,
+where i,j are the two remaining letters. The result is one, by
+splitting H=2 at its last edge. Likewise for B with t singled out.
+Search for separating integer scores using permutations at both
+levels and verify exactly. These tests are proposed, not run.
+Do not infer regularity off the diagonal. OneThreshold stays open.
+Leave pre-existing untracked cayley.py alone.
+
 # 2026-12-22 全局 Class 3 在 E=1 下排除
 
 接续 CLASS3.md 与 313f07c。假定平衡、零彩虹六环密度、对称化能量 E=1、所有正彩虹三角形共用一套 P5 家族 F，则矛盾。用连续行剖面单独延拓到对角，得到 B(x,x)=F。对称两步矩阵支撑、三角形和第四点筛选留下 696 种边状态。345 三角形要求颜色 3 的边能经 45 到达，该边仅剩 50、85、115 三类，45 维零均值列的整数分离下界为 4、2、1。另有紧性推论 |E-1|+rho+B_F 有正下界，未给出数值。
