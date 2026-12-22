@@ -95,5 +95,31 @@ abstract distance bounds, cyclic counting, and scaled arithmetic
 for the projection loss, sign balance and rounding. These are
 homogeneous linear arithmetic steps once squared distances and
 errors are treated as variables. Their real versions follow by
-rational approximation within the active rational equalities and
+rational approximation within the finitely many active rational equalities used and
 clearing denominators. The operator estimates are paper proofs.
+
+## Direct interface to the finite triangle threshold
+
+For an ordinary balanced K_(6n+1) use uniform measure and fill the
+diagonal with W_i=1/6. Suppose some ordered choice of complementary
+triples has tau <= 10^(-36). For n >= 1 take the three colours marked
+negative in the rounding proof, with their vertices partitioned by g.
+Their directed internal edge count I is at most (6n+1)^2 D since
+these nonloop entries all count as violations. Thus
+
+    10^36 I <= 93 (6n+1)^2.
+
+Every ordered triangle of this union contains an internal edge.
+Summing over its three possible positions gives at most 3(6n+1)I
+ordered triangles. Since 6n+1 <= 7n, multiplication by 10^30 gives
+at most n^3. This is the numerical conclusion in OneThreshold for
+this particular input. The negative colours need not be S or R.
+
+CutTriangle811.lean proves this finite counting step on the actual
+repository definitions. Its wrong_floor combines the step directly
+with Near811.triangle_floor. Thus for n >= 10^31 and no injective
+rainbow cycle, every such triple and every partition violate this
+small internal-edge bound. The spectral premise is not proved for
+arbitrary colourings. NEAR.md gives stronger numerical constants
+by a different argument. The purpose here is to connect the paper
+argument to the formal finite threshold.
