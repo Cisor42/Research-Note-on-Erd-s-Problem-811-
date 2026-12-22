@@ -1,0 +1,16 @@
+rows 7 11 21 42 52 56
+maximal, exact 1225 235
+maximal, exact 2451 339
+single, double, empty, rainbow 2000 583 12 6
+rows 7 11 21 50 44 56
+maximal, exact 868 25
+maximal, exact 991 15
+single, double, empty, rainbow 5 0 0 0
+rows 7 11 25 38 52 56
+maximal, exact 577 38
+maximal, exact 1519 120
+single, double, empty, rainbow 112 38 0 0
+rows 7 11 49 50 28 44
+maximal, exact 713 40
+maximal, exact 831 42
+single, double, empty, rainbow 92 0 0 0
