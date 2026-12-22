@@ -155,7 +155,11 @@ def verify(path):
  print('certificates',counts)
  for i,neighbours in enumerate(seen):
   covered=set().union(*neighbours)
-  print(i,len(neighbours),len(covered),fmt(set(T)-covered))
+  sizes=[len(neighbours&orbit(g)) for g in cores]
+  assert sizes==[[2,0,0,0],[0,1,2,0],[0,2,3,0],[0,0,0,6]][i]
+  assert len(covered)==[8,15,16,20][i]
+  if i==0:assert neighbours=={cores[0],frozenset(U-t for t in cores[0])}
+  print(i,sizes,len(covered),fmt(set(T)-covered))
   if i==3:assert neighbours==orbit(cores[i])
   else:assert len(covered)<20
 if __name__=='__main__':

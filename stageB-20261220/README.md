@@ -1,3 +1,21 @@
+# 2026-12-23 Common-root transport at arbitrary energy
+
+Read COUPLED.md and code commit 4dfe81a. Minimal families alone cannot
+fill a row. For a typical root a positive fraction of endpoints must
+have a strict extension of a TENSOR.md configuration. The external-root
+proof yields a uniform qualitative threshold and applies at each vertex
+of large finite counterexamples. The 607 exact certificates concern
+only pairs of exact minimal supports. Lean checks the final table
+obstruction and a zero-score lemma. Lake build passed 94 jobs.
+The graphon argument and enumeration remain external.
+
+Next include the size-five extensions of A. Try proving a row needs
+some support of size at least six, by the same union of compatible
+partners. Use only families allowed by TENSOR.md. For a stronger
+test demand a single common distribution of permutation masks across
+all partners at the root. Pairwise witnesses need not glue. No
+OneThreshold proof yet. Local commits only. Preserve cayley.py.
+
 # 2026-12-23 Arbitrary energy, exact single-pair support test
 
 Read TENSOR.md and code commit 236b21e. Balance and zero rainbow
