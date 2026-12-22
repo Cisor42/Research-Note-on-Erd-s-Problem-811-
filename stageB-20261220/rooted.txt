@@ -1,0 +1,59 @@
+root 1 20
+start 22305
+pass 815 419
+pass 419 285
+pass 285 252
+pass 252 146
+pass 146 144
+pass 144 144
+stable 1470
+all parity, six model states present
+root 4 120
+start 36606
+pass 6198 2203
+pass 2203 1463
+pass 1463 1197
+pass 1197 1039
+pass 1039 781
+pass 781 560
+pass 560 465
+pass 465 444
+pass 444 406
+pass 406 318
+pass 318 314
+pass 314 307
+pass 307 305
+pass 305 305
+stable 1728
+0
+final 0
+root 0 12
+start 246468
+pass 4260 2555
+pass 2555 2245
+pass 2245 2164
+pass 2164 2164
+stable 125178
+regular: anchor pass deferred
+root 2 180
+start 15136
+pass 3930 671
+pass 671 105
+pass 105 0
+stable 0
+root 6 90
+start 3576
+pass 555 116
+pass 116 30
+pass 30 2
+pass 2 0
+stable 0
+root 7 6
+start 241
+pass 12 2
+pass 2 2
+stable 16
+1
+0
+final 0
+verified
