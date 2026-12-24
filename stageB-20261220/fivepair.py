@@ -120,3 +120,32 @@ for f in [A,B]:
  print(len(f),len(edges[f]),sorted(results.items()))
  if f==A:assert not results
  else:assert min(n for n,ok in results if ok)>=6
+from itertools import combinations_with_replacement
+def tables(d):
+ if len(d)==36:
+  yield d
+  return
+ i,j=next((i,j) for i in V for j in V if (i,j) not in d)
+ for k in V:
+  a={(s,t):u for s,t,u in permutations((i,j,k))}
+  if a.keys().isdisjoint(d):yield from tables(d|a)
+def supports(d,b):
+ return frozenset(frozenset((i,d[i,j],d[j,b])) for i in V for j in V if len({i,d[i,j],d[j,b]})==3)
+cases=Counter()
+for k in rec([B],edges[B],set(T)-B):
+ if len(k)!=6 or private(k)!='saturated':continue
+ marks=[]
+ for f in k:
+  unique=f-set().union(*(g for g in k if g!=f))
+  left=U-set().union(*unique)
+  assert len(left)==1
+  marks.extend(left)
+ if len(set(marks))<6:cases['balance']+=1
+ else:
+  assert all(any(e<t for t in set().union(*k)
+                 if sum(t in f for f in k)==1) for e in E)
+  cases['table']+=1
+assert cases=={'balance':6,'table':1}
+sizes=Counter(tuple(len(supports(d,b)) for b in V) for d in tables({}))
+assert sizes=={(8,)*6:480}
+print(cases,sizes)

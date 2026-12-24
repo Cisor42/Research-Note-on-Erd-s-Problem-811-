@@ -1,3 +1,16 @@
+# 2026-12-24 Size-five alternative
+
+Start at FIVEPAIR.md. Positive size-four mass forces at least 1/6
+mass on size six or larger. If almost all endpoints have size five
+there must be at least seven labelled types. The last six-type leaf
+uses binary two-step matrices and 480 tables. Discard the preliminary
+saturation budget idea in f8346f8: the three neighbourhoods need not
+cover. The replacement uses only individual pair integrals. Python
+replay and lake build (96 jobs) passed. Next test seven or more types
+with a shared permutation law, enforcing the three-step means across
+endpoint classes. Search leaves are subcovers, not necessarily the
+entire row. OneThreshold open. Local commits only, preserve cayley.py.
+
 # 2026-12-23 Common-root transport at arbitrary energy
 
 Read COUPLED.md and code commit 4dfe81a. Minimal families alone cannot

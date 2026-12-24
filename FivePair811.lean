@@ -12,18 +12,14 @@ theorem partition (a b c d e f q : Nat)
     (hd : q ≤ 6*d) (he : q ≤ 6*e) (hf : q ≤ 6*f) :
     6*a=q ∧ 6*b=q ∧ 6*c=q ∧ 6*d=q ∧ 6*e=q ∧ 6*f=q := by omega
 
--- One count per saturated triple, charged to off-diagonal pairs.
-theorem capacity (n q : Nat) (pos : 0 < q) (pairs : List Nat)
-    (budget : 2*pairs.sum = 5*q)
-    (charge : n*q ≤ (pairs.map (fun x => 4*x)).sum) : n ≤ 10 := by
-  have scale (l : List Nat) : (l.map (fun x => 4*x)).sum = 4*l.sum := by
-    induction l with
-    | nil => rfl
-    | cons x l ih => simp only [List.map_cons, List.sum_cons, ih, Nat.mul_add]
-  rw [scale] at charge
-  exact Nat.le_of_mul_le_mul_right (show n*q ≤ 10*q by omega) pos
+-- Equality fixes the whole mass on a set of measure one sixth.
+theorem saturate (inside outside q : Nat) (full : inside=q)
+    (total : inside+outside=q) : outside=0 := by omega
 
+theorem mark (triple repeated rest q : Nat) (hit : 0 < repeated)
+    (sum : triple+repeated+rest=q) : triple < q := by omega
 end FivePair811
 #print axioms FivePair811.splitCap
 #print axioms FivePair811.partition
-#print axioms FivePair811.capacity
+#print axioms FivePair811.saturate
+#print axioms FivePair811.mark
