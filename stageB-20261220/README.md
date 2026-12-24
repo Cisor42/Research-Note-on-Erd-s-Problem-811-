@@ -1,3 +1,24 @@
+# 2026-12-24 Six active triples per endpoint on a positive fraction
+
+Read ROWSIX.md and df529f2. The all-five exception from FIVEPAIR.md
+is closed. For every external root a positive fraction of endpoints
+have at least six active triples, uniformly with a positive threshold
+by compactness. This applies to every vertex of large finite balanced
+counterexamples. No numerical threshold. OneThreshold remains open.
+
+Full replay from original certificates gave 1761 anchored maximal
+covers, 247 starting pools, 108241 branch visits, 13140 exact pools
+and 8283 terminal mask branches. These are search diagnostics. Lake
+build passed 98 jobs. Independent logic review and Lean checks cover
+parts of the argument only. The original standalone script had an
+initialization error fixed before full replay.
+
+Next classify the 2070 size-six supports by permutation and test their
+partners among sizes four through six. Start with one anchor orbit
+and use the two-direction mass inclusions before expensive branching.
+A size-six support need not be minimal. Local commits only. Leave
+cayley.py alone.
+
 # 2026-12-24 Size-five alternative
 
 Start at FIVEPAIR.md. Positive size-four mass forces at least 1/6
