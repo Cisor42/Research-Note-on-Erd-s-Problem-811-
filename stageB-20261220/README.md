@@ -1,3 +1,23 @@
+# 2026-12-25 Bipartite two-step supports in the size-six branch
+
+Start with SIXLINK.md and 3048541. If almost every endpoint in an
+external row has at most six active triples, an odd cycle in the
+two-step support on positive measure forces a parity cut. Otherwise
+sample only 76 involutions, with 3 to 7 perfect matchings present.
+Replayed 4852 integer certificates. The seven-matching search leaves
+540 labelled sets. Lake build passed 100 jobs, with five arithmetic
+and structural lemmas in SixLink811. The enumeration is external.
+
+Next use the masks with fixed points in the same symmetric tag test.
+For each proposed assignment of families to perfect matchings, retain
+a partial involution q only if some family on q has reciprocal tags
+with every assigned matching. Check the remaining masks can realize
+each pair mean and one expected fixed point as in ROWSIX.md. For
+exactly three perfect matchings they must be disjoint and all other
+masks must have exactly two fixed points. Do not assume seven active
+triples yet. OneThreshold remains open. Local commits only. Preserve
+untracked cayley.py.
+
 # 2026-12-24 Six active triples per endpoint on a positive fraction
 
 Read ROWSIX.md and df529f2. The all-five exception from FIVEPAIR.md
